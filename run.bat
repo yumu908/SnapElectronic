@@ -1,0 +1,3 @@
+@echo off
+title Launching SnapWC Electron Browser...
+start "" "C:\Users\intel\AppData\Roaming\npm\node_modules\electron\dist\electron.exe" "%~dp0."

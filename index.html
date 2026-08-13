@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>媒体浏览器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Top Main Header & Navigation -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                    </svg>
+                </div>
+                <span class="brand-title">媒体浏览器</span>
+            </div>
+
+            <!-- Address & Controls Bar -->
+            <div class="nav-controls">
+                <button id="btn-back" class="nav-btn" title="后退">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <button id="btn-forward" class="nav-btn" title="前进">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+                <button id="btn-reload" class="nav-btn" title="刷新">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                    </svg>
+                </button>
+                <button id="btn-home" class="nav-btn" title="主页">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                </button>
+                <button id="btn-paste" class="nav-btn" title="粘贴并智能识别网址">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                    </svg>
+                </button>
+
+                <div class="address-bar-wrapper">
+                    <span class="protocol-icon" id="ssl-icon">🔒</span>
+                    <input type="text" id="url-input" placeholder="输入网址 (如 douyin.com) 或直接搜索..." autocomplete="off">
+                    <button id="btn-go" class="go-btn">转到</button>
+                </div>
+            </div>
+
+            <!-- Extension Panel Toggle Button -->
+            <div class="extension-status-panel">
+                <button id="btn-toggle-sidepanel" class="ext-popup-btn active" title="切换 侧边抓取面板">
+                    ⚡ 抓取面板
+                </button>
+            </div>
+        </header>
+
+        <!-- Preset Platforms Bar -->
+        <nav class="preset-bar">
+            <div class="preset-filter">
+                <span class="filter-label">快捷入口:</span>
+                <button class="filter-chip active" data-category="all">全部 (20)</button>
+                <button class="filter-chip" data-category="short-video">短视频</button>
+                <button class="filter-chip" data-category="live">直播平台</button>
+                <button class="filter-chip" data-category="video">综合视频</button>
+                <button class="filter-chip" data-category="social">社交/社区</button>
+            </div>
+
+            <div class="preset-grid" id="preset-grid">
+                <!-- Preset cards rendered dynamically -->
+            </div>
+        </nav>
+
+        <!-- Main Content Area with Split View -->
+        <div class="main-content-layout">
+            <!-- Main Webview Area -->
+            <main class="webview-container">
+                <div class="loading-bar" id="loading-bar"></div>
+                <webview id="main-webview" src="https://www.douyin.com" preload="./webview-preload.js" allowpopups webpreferences="nativeWindowOpen=true, nodeIntegration=false, contextIsolation=true"></webview>
+            </main>
+
+            <!-- 1:1 SnapWC (猫抓) Native Rich Replica Side Panel -->
+            <aside class="side-panel" id="side-panel">
+                <!-- Top Toolbar matching Image 1 -->
+                <div class="side-panel-header">
+                    <div class="side-panel-title">
+                        <button id="btn-toggle-filter" class="tool-icon-btn" title="过滤">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="4" y1="21" x2="4" y2="14" />
+                                <line x1="4" y1="10" x2="4" y2="3" />
+                                <line x1="12" y1="21" x2="12" y2="12" />
+                                <line x1="12" y1="8" x2="12" y2="3" />
+                                <line x1="20" y1="21" x2="20" y2="16" />
+                                <line x1="20" y1="12" x2="20" y2="3" />
+                                <line x1="1" y1="14" x2="7" y2="14" />
+                                <line x1="9" y1="8" x2="15" y2="8" />
+                                <line x1="17" y1="16" x2="23" y2="16" /></svg>
+                            <span>过滤</span>
+                        </button>
+                    </div>
+                    <div class="side-panel-actions">
+                        <button id="btn-refresh" class="tool-icon-btn" title="刷新/清空">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 4v6h-6" />
+                                <path d="M1 20v-6h6" />
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>
+                        </button>
+                        <button id="btn-copy-all" class="tool-icon-btn" title="复制全部链接">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1" /></svg>
+                        </button>
+                        <button id="btn-sort" class="tool-icon-btn" title="排序 (按大小/时间)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4" /></svg>
+                        </button>
+                        <button id="btn-close-side-panel" class="side-panel-close" title="关闭侧边栏">✕</button>
+                    </div>
+                </div>
+
+                <!-- Filter Input Drawer (collapsible) -->
+                <div id="filter-drawer" class="filter-drawer hidden">
+                    <input type="text" id="search-filter-input" placeholder="搜索资源关键字 / URL..." autocomplete="off">
+                </div>
+
+                <!-- Four Category Tabs matching Image 1 (📹 👤 🎵 💬) -->
+                <div class="cat-tabs-bar">
+                    <div class="cat-tab-item active" data-tab="video" id="tab-video">
+                        <svg class="tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" /></svg>
+                        <span id="tab-video-count" class="tab-badge video">0</span>
+                    </div>
+                    <div class="cat-tab-item" data-tab="image" id="tab-image">
+                        <svg class="tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+                        <span id="tab-image-count" class="tab-badge image">0</span>
+                    </div>
+                    <div class="cat-tab-item" data-tab="audio" id="tab-audio">
+                        <svg class="tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" /></svg>
+                        <span id="tab-audio-count" class="tab-badge audio">0</span>
+                    </div>
+                    <div class="cat-tab-item" data-tab="cc" id="tab-cc">
+                        <span class="tab-icon-txt">CC</span>
+                        <span id="tab-cc-count" class="tab-badge cc">0</span>
+                    </div>
+                </div>
+
+                <div class="side-panel-body" id="sniffed-media-container">
+                    <!-- Rich media cards rendered dynamically -->
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>
